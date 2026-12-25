@@ -6,6 +6,10 @@ cd "$(dirname "$0")/.."
 PKG=sg.com.tertiarycourses.lahlahwiki.debug
 OUT=app/build/outputs/apk
 mkdir -p shots
+# A slow emulator's launcher often stops responding, and its dialog would cover the app. A hang or crash of the
+# app itself still fails the tests and is kept in crash.txt.
+adb shell settings put global hide_error_dialogs 1
+adb shell am force-stop com.google.android.apps.nexuslauncher
 adb shell settings put global sysui_demo_allowed 1
 adb shell am broadcast -a com.android.systemui.demo -e command enter >/dev/null
 adb shell am broadcast -a com.android.systemui.demo -e command clock -e hhmm 0941 >/dev/null

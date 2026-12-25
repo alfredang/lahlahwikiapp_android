@@ -38,6 +38,8 @@ class PagesTest {
         var next = System.currentTimeMillis() + 10_000
         rule.waitUntil("“$text” on the page", 60_000) {
             visible(text) || run {
+                // The dialog of another app that hangs, raised before the script turned such dialogs off.
+                if (device.hasObject(By.textContains("Launcher isn't responding"))) device.findObject(By.text("Wait"))?.click()
                 if (System.currentTimeMillis() > next) {
                     device.swipe(device.displayWidth / 2, device.displayHeight * 9 / 10, device.displayWidth / 2, device.displayHeight / 2, 40)
                     next = System.currentTimeMillis() + 2_000
