@@ -8,7 +8,6 @@ import androidx.test.core.app.ActivityScenario
 import androidx.test.platform.app.InstrumentationRegistry
 import androidx.test.uiautomator.By
 import androidx.test.uiautomator.UiDevice
-import androidx.test.uiautomator.Until
 import org.junit.Assert.*
 import org.junit.Rule
 import org.junit.Test
@@ -30,9 +29,29 @@ class PagesTest {
         if (children.isEmpty()) { to.parentFile!!.mkdirs(); assets.open(from).use { i -> to.outputStream().use(i::copyTo) } }
         else children.forEach { copy(assets, "$from/$it", File(to, it)) }
     }
-    private fun onPage(text: String) = assertNotNull("“$text” on the page", device.wait(Until.findObject(By.textContains(text)), 60_000))
-    private fun tapOnPage(text: String) { onPage(text); device.findObject(By.textContains(text)).click() }
-    private fun shot(name: String) { Thread.sleep(3000); assertTrue(device.takeScreenshot(File(shots, "$name.png"))) }
+    private fun visible(text: String) = device.hasObject(By.textContains(text)) || device.hasObject(By.descContains(text))
+    /**
+     * Waits through the Compose rule: its test clock stands still during a plain `device.wait`, so the screen would
+     * never change. UiAutomator sees only what is on the screen, so look further down the page every few seconds.
+     */
+    private fun onPage(text: String) {
+        var next = System.currentTimeMillis() + 10_000
+        rule.waitUntil("“$text” on the page", 60_000) {
+            visible(text) || run {
+                if (System.currentTimeMillis() > next) {
+                    device.swipe(device.displayWidth / 2, device.displayHeight * 9 / 10, device.displayWidth / 2, device.displayHeight / 2, 40)
+                    next = System.currentTimeMillis() + 2_000
+                }
+                false
+            }
+        }
+    }
+    private fun tapOnPage(text: String) {
+        onPage(text)
+        Thread.sleep(2_000)   // a page that is still scrolling swallows the tap
+        (device.findObject(By.textContains(text)) ?: device.findObject(By.descContains(text))).click()
+    }
+    private fun shot(name: String) { rule.waitForIdle(); Thread.sleep(3000); assertTrue(device.takeScreenshot(File(shots, "$name.png"))) }
     private fun tap(text: String) {
         rule.waitUntil(60_000) { rule.onAllNodesWithText(text).fetchSemanticsNodes().isNotEmpty() }
         rule.onAllNodesWithText(text).onFirst().performClick()
@@ -54,8 +73,8 @@ class PagesTest {
             // A link inside the page opens the next page in the app.
             tapOnPage("Directions a map keeps")
             onPage("Most vectors turn")
-            onPage("Kept direction: stretched by 3")   // its script ran
             shot("1-page")
+            onPage("Kept direction: stretched by 3")   // its script ran
             tapIcon("Back")
             onPage("Maps that respect addition")
             tapIcon("Back")

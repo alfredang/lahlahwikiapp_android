@@ -124,6 +124,8 @@ def main():
                 ("icon", ["play-icon-512.png"]),
                 ("featureGraphic", ["feature-graphic.png"]),
                 ("phoneScreenshots", sorted(os.listdir(os.path.join(assets, "screenshots"))))):
+            if not files:  # deleteall with nothing to upload would strip the live listing
+                sys.exit(f"{image_type}: no files in {assets}; add them or use --skip-listing")
             svc.edits().images().deleteall(packageName=pkg, editId=eid, language=lang, imageType=image_type).execute()
             for f in files:
                 path = os.path.join(assets, "screenshots" if image_type == "phoneScreenshots" else "", f)
