@@ -11,7 +11,7 @@ not ask for the internet permission.
 This is the Android version of [LahLah Wiki](https://github.com/alfredang/lahlahwikiapp) for Mac, Windows,
 iPhone and iPad. All versions open the same library.
 
-**Status:** version 1.6. Not on Google Play yet.
+**Status:** version 1.6 (1) was sent to Google Play for review on 26 December 2026. It is not public until Google approves it.
 
 ## Features
 

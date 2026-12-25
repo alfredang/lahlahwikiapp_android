@@ -9,4 +9,4 @@
 - Import a wiki from a folder or ZIP file, and export yours as a ZIP file.
 
 ### Play submission
-- Not submitted yet: the app has to be created in the corporate Play Console first.
+- 2026-12-26: first release 1.6 (1) sent for review on the production track, all countries, corporate account (app id 4974381815956624709).

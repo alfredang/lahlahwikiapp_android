@@ -2,6 +2,8 @@ package com.tertiaryinfotech.lahlahwiki
 
 import android.content.Context
 import android.content.res.AssetManager
+import androidx.compose.ui.graphics.luminance
+import androidx.compose.ui.graphics.toPixelMap
 import androidx.compose.ui.test.*
 import androidx.compose.ui.test.junit4.createEmptyComposeRule
 import androidx.test.core.app.ActivityScenario
@@ -97,6 +99,10 @@ class PagesTest {
             for (link in listOf("Privacy Policy", "Terms of Use")) rule.onNodeWithText(link).assertExists()
             tap("Dark")
             tap("Topics")
+            shot("6-topics-dark")
+            val name = rule.onAllNodesWithText("Linear Algebra").onFirst().captureToImage().toPixelMap()
+            val brightest = (0 until name.width).maxOf { x -> (0 until name.height).maxOf { y -> name[x, y].luminance() } }
+            assertTrue("Topic names are readable in dark ($brightest)", brightest > 0.5f)
             tap("Linear Algebra")
             tapOnPage("The spectral theorem")
             onPage("A symmetric map is a sum")

@@ -89,6 +89,7 @@ fun RootScreen(model: WikiModel, dark: Boolean) {
         BackHandler(enabled = tab != Tab.Topics) { tab = Tab.Topics }
         Scaffold(
             containerColor = Color.Transparent,
+            contentColor = MaterialTheme.colorScheme.onBackground,   // a transparent container would leave text black in dark
             snackbarHost = { SnackbarHost(snackbar) },
             bottomBar = {
                 if (!reading) NavigationBar {
