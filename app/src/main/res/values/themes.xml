@@ -1,0 +1,10 @@
+<resources>
+    <color name="window">#F6F6F9</color>
+    <style name="Theme.LahLahWiki" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/window</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:windowLightStatusBar">true</item>
+    </style>
+    <style name="PageLight" parent="android:Theme.Material.Light.NoActionBar" />
+    <style name="PageDark" parent="android:Theme.Material.NoActionBar" />
+</resources>

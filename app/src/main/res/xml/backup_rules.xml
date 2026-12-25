@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The bundled page libraries are put back by the app, so they don't use up the backup. -->
+<full-backup-content>
+    <include domain="file" path="library" />
+    <exclude domain="file" path="library/_assets" />
+    <include domain="sharedpref" path="." />
+</full-backup-content>

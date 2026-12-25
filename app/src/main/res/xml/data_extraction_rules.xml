@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Google backup is the person's own, encrypted with their screen lock. -->
+<data-extraction-rules>
+    <cloud-backup disableIfNoEncryptionCapabilities="true">
+        <include domain="file" path="library" />
+        <exclude domain="file" path="library/_assets" />
+        <include domain="sharedpref" path="." />
+    </cloud-backup>
+    <device-transfer>
+        <include domain="file" path="library" />
+        <include domain="sharedpref" path="." />
+    </device-transfer>
+</data-extraction-rules>
