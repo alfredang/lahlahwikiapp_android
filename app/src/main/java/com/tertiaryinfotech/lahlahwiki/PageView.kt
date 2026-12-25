@@ -31,6 +31,7 @@ object PageAddress {
     private const val HOST = WebViewAssetLoader.DEFAULT_DOMAIN
     private const val LIBRARY = "/library/"
     private const val MARKDOWN = "/app/markdown.html"
+    const val ORIGIN = "https://$HOST/"
     const val BASE = "https://$HOST$LIBRARY"
 
     fun of(path: String): String {
@@ -137,8 +138,12 @@ private class Client(private val context: Context, root: File, private val onGon
             this.revision = revision
             ready = false
             view.loadUrl(PageAddress.of(path))
-        } else if (linksChanged && ready) view.evaluateJavascript("__lahlahLinks($linkData)", null)
+        } else if (linksChanged && ready) view.evaluateJavascript(links(), null)
     }
+
+    /** The library has an https address in the web view, so the shared script takes its links for outside ones. */
+    private fun links() = "__lahlahLinks($linkData);document.querySelectorAll('a.external-link')" +
+        ".forEach(a => { if (a.href.startsWith('${PageAddress.ORIGIN}')) a.classList.remove('external-link') });"
 
     override fun shouldInterceptRequest(view: WebView, request: WebResourceRequest): WebResourceResponse? =
         loader.shouldInterceptRequest(request.url)
@@ -161,7 +166,7 @@ private class Client(private val context: Context, root: File, private val onGon
 
     override fun onPageFinished(view: WebView, url: String) {
         ready = true
-        view.evaluateJavascript("$scripts;__lahlahLinks($linkData);__lahlahMath('${PageAddress.BASE}_assets/katex/');", null)
+        view.evaluateJavascript("$scripts;${links()}__lahlahMath('${PageAddress.BASE}_assets/katex/');", null)
         view.evaluateJavascript(zoom, null)
         val y = restoreScroll
         restoreScroll = 0

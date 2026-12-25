@@ -36,22 +36,28 @@ class PagesTest {
      */
     private fun onPage(text: String) {
         var next = System.currentTimeMillis() + 10_000
-        rule.waitUntil("“$text” on the page", 60_000) {
-            visible(text) || run {
-                // The dialog of another app that hangs, raised before the script turned such dialogs off.
-                if (device.hasObject(By.textContains("Launcher isn't responding"))) device.findObject(By.text("Wait"))?.click()
-                if (System.currentTimeMillis() > next) {
-                    device.swipe(device.displayWidth / 2, device.displayHeight * 9 / 10, device.displayWidth / 2, device.displayHeight / 2, 40)
-                    next = System.currentTimeMillis() + 2_000
+        try {
+            rule.waitUntil("“$text” on the page", 60_000) {
+                visible(text) || run {
+                    // The dialog of another app that hangs, raised before the script turned such dialogs off.
+                    if (device.hasObject(By.textContains("Launcher isn't responding"))) device.findObject(By.text("Wait"))?.click()
+                    if (System.currentTimeMillis() > next) {
+                        device.swipe(device.displayWidth / 2, device.displayHeight * 9 / 10, device.displayWidth / 2, device.displayHeight / 2, 40)
+                        next = System.currentTimeMillis() + 2_000
+                    }
+                    false
                 }
-                false
             }
-        }
+        } catch (e: Throwable) { device.takeScreenshot(File(shots, "failed.png")); throw e }
     }
     private fun tapOnPage(text: String) {
         onPage(text)
         Thread.sleep(2_000)   // a page that is still scrolling swallows the tap
-        (device.findObject(By.textContains(text)) ?: device.findObject(By.descContains(text))).click()
+        val link = device.findObject(By.textContains(text)) ?: device.findObject(By.descContains(text))
+        assertFalse("“$text” is marked as a link out of the wiki", (link.text.orEmpty() + link.contentDescription.orEmpty()).contains("↗"))
+        // A link that wraps has a box around both lines, with no link in its middle: tap the start of the last line.
+        val box = link.visibleBounds
+        device.click(box.left + 24, box.bottom - 16)
     }
     private fun shot(name: String) { rule.waitForIdle(); Thread.sleep(3000); assertTrue(device.takeScreenshot(File(shots, "$name.png"))) }
     private fun tap(text: String) {
