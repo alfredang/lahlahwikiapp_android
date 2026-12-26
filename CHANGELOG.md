@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.7 · versionCode 2 · 2026-12-27
+
+- The LahLah look: warm paper, dark ink and one ember accent, in the app and in new pages.
+- Pages made with the earlier violet template show in the new colours. The files are not changed.
+
+### Play submission
+- Production track, submitted 2026-12-27, full rollout, corporate account. New Ember phone screenshots.
+
 ## 1.6 · versionCode 1 · 2026-12-25
 
 - The first version of LahLah Wiki for Android.

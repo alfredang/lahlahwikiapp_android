@@ -46,19 +46,25 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
-private val Violet = Color(0xFF6D4AFF)
-
+/** LahLah Ember: warm paper, white cards, dark ink and one ember accent. Same palette as the iOS app. */
 @Composable
 fun WikiTheme(dark: Boolean, content: @Composable () -> Unit) = MaterialTheme(
     colorScheme = if (dark) darkColorScheme(
-        primary = Color(0xFFB7A8FF), onPrimary = Color(0xFF241466), primaryContainer = Color(0xFF3A2C7A), onPrimaryContainer = Color(0xFFE8E2FF),
-        secondaryContainer = Color(0xFF3A2C7A), onSecondaryContainer = Color(0xFFE8E2FF), background = Color(0xFF121216), surface = Color(0xFF17171C),
-        surfaceContainer = Color(0xFF1D1D24), surfaceContainerHigh = Color(0xFF24242C), surfaceContainerLow = Color(0xFF1A1A20),
+        primary = Color(0xFFF2935F), onPrimary = Color(0xFF1C1B19), primaryContainer = Color(0xFF5A3420), onPrimaryContainer = Color(0xFFFFD9C6),
+        secondary = Color(0xFFB3AFA5), onSecondary = Color(0xFF1C1B19), secondaryContainer = Color(0xFF5A3420), onSecondaryContainer = Color(0xFFFFD9C6),
+        tertiary = Color(0xFFF2B155), onTertiary = Color(0xFF1C1B19),
+        background = Color(0xFF1C1B19), onBackground = Color(0xFFF3F1EB), surface = Color(0xFF1C1B19), onSurface = Color(0xFFF3F1EB),
+        surfaceVariant = Color(0xFF383530), onSurfaceVariant = Color(0xFFB3AFA5), surfaceContainerLowest = Color(0xFF1C1B19),
+        surfaceContainerLow = Color(0xFF2D2B28), surfaceContainer = Color(0xFF2D2B28), surfaceContainerHigh = Color(0xFF383530),
+        surfaceContainerHighest = Color(0xFF383530), outline = Color(0xFF8C887D), outlineVariant = Color(0xFF45423D),
     ) else lightColorScheme(
-        primary = Violet, onPrimary = Color.White, primaryContainer = Color(0xFFE9E3FF), onPrimaryContainer = Color(0xFF2A1A7A),
-        secondaryContainer = Color(0xFFE9E3FF), onSecondaryContainer = Color(0xFF2A1A7A), background = Color(0xFFF6F6F9), surface = Color.White,
-        surfaceVariant = Color(0xFFEDEDF3), onSurfaceVariant = Color(0xFF5E5E6B), surfaceContainer = Color(0xFFF1F1F6),
-        surfaceContainerHigh = Color(0xFFF1F1F6), surfaceContainerLow = Color.White, outlineVariant = Color(0xFFE0E0E8),
+        primary = Color(0xFFB24A18), onPrimary = Color.White, primaryContainer = Color(0xFFFBE3D7), onPrimaryContainer = Color(0xFF5E2508),
+        secondary = Color(0xFF6B6961), onSecondary = Color.White, secondaryContainer = Color(0xFFFBE3D7), onSecondaryContainer = Color(0xFF5E2508),
+        tertiary = Color(0xFF9A6200), onTertiary = Color.White,
+        background = Color(0xFFF3F1EB), onBackground = Color(0xFF1C1B19), surface = Color(0xFFF3F1EB), onSurface = Color(0xFF1C1B19),
+        surfaceVariant = Color(0xFFE9E6DD), onSurfaceVariant = Color(0xFF6B6961), surfaceContainerLowest = Color.White,
+        surfaceContainerLow = Color.White, surfaceContainer = Color(0xFFFCFBF8), surfaceContainerHigh = Color(0xFFFCFBF8),
+        surfaceContainerHighest = Color(0xFFE9E6DD), outline = Color(0xFF8C887D), outlineVariant = Color(0xFFE4E0D6),
     ),
     content = content,
 )
@@ -378,7 +384,7 @@ private fun FeedbackScreen() = Page("Feedback") {
 @Composable
 private fun AboutScreen(model: WikiModel) = Page("About") {
     val open = rememberOpener()
-    val card = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)
+    val card = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow)
     Card(colors = card) {
         Column(Modifier.padding(16.dp), Arrangement.spacedBy(12.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {

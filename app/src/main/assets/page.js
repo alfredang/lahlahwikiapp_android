@@ -5,12 +5,23 @@ window.__lahlahLinks = function (data) {
       const byURL = {};
       data.pages.forEach(p => { byURL[p.u] = p; });
       window.__ttByURL = byURL;
+      // Pages written with the earlier violet template are shown in the LahLah ember palette.
+      // Display only: the file keeps its own colours, and pages with other colours are left alone.
+      const accent = getComputedStyle(document.documentElement).getPropertyValue('--accent').trim().toLowerCase();
+      if (accent === '#6d4aff' || accent === '#a28bff') {
+        const ember = document.createElement('style');
+        ember.textContent = `
+          html.lahlah-ember { --bg:#f3f1eb;--surface:#ebe8df;--card:#ffffff;--ink:#1c1b19;--muted:#6b6961;--line:#e4e0d6;--accent:#b24a18;--accent-soft:#fbe6da;--code:#ebe8df; }
+          @media (prefers-color-scheme: dark) { html.lahlah-ember { --bg:#1c1b19;--surface:#262421;--card:#2d2b28;--ink:#f3f1eb;--muted:#b3afa5;--line:#45423d;--accent:#f2935f;--accent-soft:#4a2a19;--code:#33312d; } }`;
+        document.head.appendChild(ember);
+        document.documentElement.classList.add('lahlah-ember');
+      }
       if (!document.getElementById('tt-wikilinks')) {
         const st = document.createElement('style');
         st.id = 'tt-wikilinks';
         st.textContent = `
-          a.wikilink { color: var(--accent, #6d4aff); text-decoration: none;
-            border-bottom: 1px solid color-mix(in srgb, var(--accent, #6d4aff) 35%, transparent); }
+          a.wikilink { color: var(--accent, #b24a18); text-decoration: none;
+            border-bottom: 1px solid color-mix(in srgb, var(--accent, #b24a18) 35%, transparent); }
           a.wikilink:hover { border-bottom-color: currentColor; text-decoration: none; }
           .wikilink.unresolved { color: var(--muted, #888); border-bottom: 1px dashed currentColor; cursor: help; }
           a.external-link::after { content: "↗"; font-size: .72em; margin-left: 2px; opacity: .65; }

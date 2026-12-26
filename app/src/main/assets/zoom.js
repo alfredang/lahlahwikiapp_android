@@ -13,9 +13,9 @@
     ".wz-wrap{position:relative}" +
     ".wz-btn{position:absolute;top:8px;right:8px;z-index:5;display:inline-flex;align-items:center;gap:5px;" +
     "padding:4px 10px;border-radius:999px;border:1px solid var(--line,#ddd);background:var(--card,#fff);" +
-    "color:var(--accent,#6d4aff);font:600 12px/18px -apple-system,BlinkMacSystemFont,sans-serif;cursor:pointer;" +
+    "color:var(--accent,#b24a18);font:600 12px/18px -apple-system,BlinkMacSystemFont,sans-serif;cursor:pointer;" +
     "box-shadow:0 1px 4px rgba(0,0,0,.08);opacity:.92}" +
-    ".wz-btn:hover{opacity:1;border-color:var(--accent,#6d4aff)}" +
+    ".wz-btn:hover{opacity:1;border-color:var(--accent,#b24a18)}" +
     ".wz-overlay{position:fixed;inset:0;z-index:99999;background:rgba(8,8,12,.95);overflow:hidden;" +
     "touch-action:none;cursor:grab}" +
     ".wz-overlay.dragging{cursor:grabbing}" +

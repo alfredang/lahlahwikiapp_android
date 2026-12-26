@@ -104,7 +104,7 @@ fun PageView(path: String, revision: Long, linkData: String, root: File, dark: B
                 settings.allowContentAccess = false
                 settings.builtInZoomControls = true
                 settings.displayZoomControls = false
-                setBackgroundColor(if (dark) 0xFF17171C.toInt() else 0xFFFFFFFF.toInt())
+                setBackgroundColor(if (dark) 0xFF1C1B19.toInt() else 0xFFF3F1EB.toInt())
                 val client = Client(context, root) { crashes++ }
                 webViewClient = client
                 tag = client
